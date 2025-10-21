@@ -4,8 +4,12 @@ pragma solidity ^0.8.20;
 contract SimpleStorage {
     uint public storedNumber;
 
+    event NumberChanged(uint oldValue, uint newValue, address indexed changedBy);
+
     function set(uint _num) public {
+        uint old = storedNumber;
         storedNumber = _num;
+        emit NumberChanged(old, _num, msg.sender);
     }
 
     function get() public view returns (uint) {
